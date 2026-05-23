@@ -69,3 +69,4 @@ Testing/
 .cache/
 
 /ignore
+/__pycache__

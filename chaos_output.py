@@ -1,7 +1,7 @@
 """
 混沌映射结果输出模块 (chaos_output)
 
-提供测试结果的表格输出功能，简化格式
+提供测试结果的表格输出功能
 """
 import os
 
@@ -9,34 +9,19 @@ import os
 _NAME_WIDTH = 12
 _VALUE_WIDTH = 15
 
-# ==============================
+
 # 表格输出函数
-# ==============================
-
-def _format_value(value):
-    """格式化数值输出"""
-    if isinstance(value, float):
-        # 根据数值大小选择合适的格式
-        if abs(value) >= 1000:
-            return f"{value:.2e}"
-        elif abs(value) < 0.001:
-            return f"{value:.4e}"
-        else:
-            return f"{value:.4f}"
-    return str(value)
-
 
 def output_results_to_file(results_dict, n_size_list, output_dir="outputs", 
-                           filename="results", formats=["txt"], title="测试结果"):
-    """将测试结果输出到文件（带简单对齐）
+                           filename="results", title="测试结果"):
+    """输出测试结果到文件
     
     Args:
         results_dict: dict，键为映射名称，值为结果列表
         n_size_list: 置乱长度列表
-        output_dir: 输出目录（默认 "outputs"）
-        filename: 文件名（不含扩展名）
-        formats: 输出格式列表
-        title: 表格标题（默认 "测试结果"）
+        output_dir: 输出目录
+        filename: 文件名
+        title: 表格标题
     """
     os.makedirs(output_dir, exist_ok=True)
     
@@ -68,31 +53,14 @@ def output_results_to_file(results_dict, n_size_list, output_dir="outputs",
             f.write(row_line + "\n")
 
 
-def _write_txt(rows, headers, filepath):
-    """输出为简化的竖线分隔文本表格"""
-    # 计算各列宽度
-    col_widths = _get_col_widths(rows, headers)
-    
-    with open(filepath, 'w', encoding='utf-8') as f:
-        # 写表头
-        header_line = "| " + " | ".join(f"{h:<{col_widths[i]-2}}" for i, h in enumerate(headers)) + " |"
-        f.write(header_line + "\n")
-        
-        # 写数据行
-        for row in rows:
-            data_line = "| " + " | ".join(f"{str(cell):<{col_widths[i]-2}}" for i, cell in enumerate(row)) + " |"
-            f.write(data_line + "\n")
-
-
-
 def output_lyapunov_to_file(lyapunov_dict, output_dir="outputs", 
                              filename="lyapunov_results"):
-    """将李雅普诺夫指数输出到文件（带简单对齐）
+    """输出李雅普诺夫指数到文件
     
     Args:
         lyapunov_dict: dict，键为映射名称，值为李雅普诺夫指数
-        output_dir: 输出目录（默认 "outputs"）
-        filename: 文件名（不含扩展名）
+        output_dir: 输出目录
+        filename: 文件名
     """
     os.makedirs(output_dir, exist_ok=True)
     
@@ -112,12 +80,12 @@ def output_lyapunov_to_file(lyapunov_dict, output_dir="outputs",
 
 def output_single_cycles_to_file(cycle_results, output_dir="outputs", 
                                    filename="single_cycle_results"):
-    """将单次循环阶测试结果输出到文件（带简单对齐）
+    """输出单次循环阶测试结果到文件
     
     Args:
         cycle_results: list of tuples，每个元组包含 (map_name, n_size, seed_val, perm_order)
-        output_dir: 输出目录（默认 "outputs"）
-        filename: 文件名（不含扩展名）
+        output_dir: 输出目录
+        filename: 文件名
     """
     os.makedirs(output_dir, exist_ok=True)
     

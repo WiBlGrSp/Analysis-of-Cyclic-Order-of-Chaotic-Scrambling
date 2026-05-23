@@ -1,7 +1,7 @@
 """
 混沌映射绘图模块 (chaos_plot)
 
-提供混沌映射实验结果的可视化功能
+提供混沌映射置乱性能结果的可视化功能
 """
 import os
 import matplotlib
@@ -15,27 +15,23 @@ __all__ = [
 ]
 
 
-# ==============================
 # 通用绘图函数
-# ==============================
 
 def plot_results(x_data, y_results, save_path="chaos_plot.png",
                  x_label="N", y_label="Value", title="Chaos Comparison",
                  x_log=True, y_log=True, y_lim=None):
     """绘制混沌映射置乱性能对比图
     
-    支持多曲线对比，自动循环使用不同样式和颜色
-    
     Args:
         x_data: x 轴数据列表（置乱长度）
         y_results: dict，键为映射名称，值为对应的 y 轴数据列表
-        save_path: 图片保存路径（默认 "chaos_plot.png"）
-        x_label: x 轴标签（默认 "N"）
-        y_label: y 轴标签（默认 "Value"）
-        title: 图表标题（默认 "Chaos Comparison"）
-        x_log: 是否使用对数 x 轴（默认 True）
-        y_log: 是否使用对数 y 轴（默认 True）
-        y_lim: y 轴范围，元组 (min, max)，为 None 时自动计算（默认 None）
+        save_path: 图片保存路径
+        x_label: x 轴标签
+        y_label: y 轴标签
+        title: 图表标题
+        x_log: 是否使用对数 x 轴
+        y_log: 是否使用对数 y 轴
+        y_lim: y 轴范围，为 None 时自动计算
     """
     # 设置中文字体支持
     plt.rcParams['font.sans-serif'] = ['Microsoft YaHei']
@@ -101,9 +97,7 @@ def plot_results(x_data, y_results, save_path="chaos_plot.png",
     plt.show()
 
 
-# ==============================
 # 李雅普诺夫指数绘图函数
-# ==============================
 
 def plot_lyapunov_bar(lyapunov_dict, save_path="outputs/lyapunov_plot.png"):
     """绘制李雅普诺夫指数柱状图
